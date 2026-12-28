@@ -79,4 +79,305 @@ body{
 /* ---------- Шапка ---------- */
 .top{text-align:center;padding:26px 0 18px}
 .logo{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
-h1{font-size:
+h1{font-size:clamp(22px,4.6vw,32px);color:var(--cream);margin:10px 0 8px;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.badge{background:rgba(201,162,39,.13);border:1px solid rgba(201,162,39,.45);color:#e8d48a;padding:4px 13px;border-radius:20px;font-size:13px;white-space:nowrap}
+.badge.rate{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#141205;font-weight:800;border-color:transparent}
+
+/* ---------- Общие карточки ---------- */
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:0 12px 40px rgba(0,0,0,.55);
+  backdrop-filter:blur(7px);
+  padding:22px;
+  margin-bottom:22px;
+}
+.card-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--cream);margin-bottom:16px}
+.card-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,162,39,.6),transparent)}
+
+.info-table{width:100%;border-collapse:collapse;font-size:15px}
+.info-table td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.info-table tr:last-child td{border-bottom:none}
+.info-table td:first-child{color:var(--muted);width:140px}
+.desc{font-size:16px;color:#d7d3c6;margin-top:16px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.12)}
+
+/* =========================================================
+   ПЛЕЕР — ОТДЕЛЬНАЯ САМОСТОЯТЕЛЬНАЯ КАРТОЧКА
+   ========================================================= */
+.player-card{
+  background:linear-gradient(180deg,rgba(28,22,8,.95),rgba(10,12,22,.95));
+  border:1px solid rgba(201,162,39,.38);
+  border-radius:22px;
+  padding:0;
+  overflow:hidden;
+  margin-bottom:26px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.4),0 18px 55px rgba(0,0,0,.65),0 0 70px rgba(201,162,39,.14);
+  position:relative;
+  z-index:1;
+  isolation:isolate;   /* изолируем стили/оверлеи чужого плеера */
+}
+.player-head{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:14px 18px;
+  background:rgba(201,162,39,.1);
+  border-bottom:1px solid rgba(201,162,39,.3);
+}
+.dots{display:flex;gap:6px}
+.dots i{width:11px;height:11px;border-radius:50%;display:block;background:#3a3f52}
+.dots i:nth-child(1){background:#e05c4a}.dots i:nth-child(2){background:#e0b64a}.dots i:nth-child(3){background:#5ec46a}
+.player-head .p-title{font-size:15px;font-weight:700;color:var(--cream)}
+.player-head .p-meta{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.player-head .p-meta b{color:var(--gold-l)}
+
+/* Сцена плеера: фон строго чёрный, чтобы плеер не сливался с карточкой */
+.player-stage{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/9;
+  background:#000;
+  contain:layout style;
+}
+.player-stage iframe,
+.player-stage video,
+.player-stage object,
+.player-stage embed{
+  position:absolute;inset:0;
+  width:100%!important;height:100%!important;
+  border:0;display:block;
+}
+.player-foot{
+  display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;
+  padding:12px 16px;
+  font-size:12.5px;color:var(--muted);
+  background:rgba(0,0,0,.35);
+  border-top:1px solid rgba(255,255,255,.07);
+}
+.player-foot span::before{content:"● ";color:var(--gold);font-size:9px;vertical-align:2px}
+
+/* =========================================================
+   СТАТИСТИКА — ОТДЕЛЬНАЯ КАРТОЧКА ПОД ПЛЕЕРОМ
+   ========================================================= */
+.stats-card{
+  background:var(--panel-2);
+  border:1px solid var(--line);
+  border-top:3px solid var(--gold);
+  border-radius:var(--radius);
+  padding:18px;
+  margin-bottom:22px;
+  box-shadow:0 12px 36px rgba(0,0,0,.5);
+}
+.stats{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.stat{
+  flex:1 1 220px;max-width:320px;
+  display:flex;align-items:center;gap:12px;
+  background:rgba(201,162,39,.1);
+  border:1px solid rgba(201,162,39,.35);
+  border-radius:14px;
+  padding:14px 18px;
+}
+.stat .ico{font-size:26px;line-height:1}
+.stat .lbl{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.stat .val{font-size:26px;font-weight:800;color:var(--gold-l);line-height:1.1}
+.stat .val small{font-size:13px;font-weight:600;color:#e8d48a}
+.stars{color:#ffb400;font-size:13px;letter-spacing:2px}
+
+/* =========================================================
+   КНОПКА — ОТДЕЛЬНЫЙ БЛОК
+   ========================================================= */
+.cta-card{
+  background:linear-gradient(135deg,rgba(201,162,39,.16),rgba(14,17,32,.9));
+  border:1px solid rgba(201,162,39,.4);
+  border-radius:var(--radius);
+  padding:24px 22px;
+  text-align:center;
+  margin-bottom:26px;
+  position:relative;z-index:5;
+  box-shadow:0 12px 36px rgba(0,0,0,.5);
+}
+.cta-note{font-size:14px;color:#e8d48a;margin-bottom:14px}
+.btn-all{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;max-width:520px;
+  text-decoration:none;
+  background:linear-gradient(135deg,var(--gold-l),var(--gold));
+  color:#141205;font-size:20px;font-weight:800;letter-spacing:.4px;
+  padding:17px 30px;border-radius:14px;
+  box-shadow:0 10px 30px rgba(201,162,39,.35);
+  transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
+  animation:pulse 2.2s ease-in-out infinite;
+}
+.btn-all:hover{transform:translateY(-3px) scale(1.02);filter:brightness(1.06);box-shadow:0 16px 44px rgba(201,162,39,.55)}
+.btn-all:active{transform:translateY(0) scale(.99)}
+.btn-all .arr{transition:transform .2s ease}
+.btn-all:hover .arr{transform:translateX(6px)}
+@keyframes pulse{0%,100%{box-shadow:0 10px 30px rgba(201,162,39,.35)}50%{box-shadow:0 10px 46px rgba(240,201,75,.6)}}
+.cta-sub{margin-top:12px;font-size:12.5px;color:var(--muted)}
+
+/* ---------- Комментарии ---------- */
+h2{font-size:22px;color:var(--cream);margin-bottom:6px}
+.comment{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.comment:last-child{border-bottom:none;padding-bottom:0}
+.avatar{flex:0 0 44px;height:44px;border-radius:50%;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.5);display:flex;align-items:center;justify-content:center;font-size:20px}
+.c-head{font-size:13px;color:var(--muted);margin-bottom:4px}
+.c-head .nick{color:#e8d48a;font-weight:600;margin-right:8px}
+.c-text{font-size:15px;color:#d7d3c6}
+
+/* ---------- SEO / футер ---------- */
+.seo-text{font-size:13.5px;color:#8b93a5}
+.seo-text h3{color:var(--gold);font-size:16px;margin-bottom:8px}
+.seo-text p+p{margin-top:10px}
+footer{text-align:center;font-size:12px;color:#7d8595;padding-top:24px}
+
+@media (max-width:640px){
+  .wrap{padding:16px 12px 40px}
+  .info-table td:first-child{width:104px}
+  .stat{flex:1 1 100%}
+  .stat .val{font-size:22px}
+  .btn-all{font-size:17px;padding:15px 18px}
+  .player-head .p-meta{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ===== Шапка ===== -->
+  <header class="top">
+    <div class="logo">✦ VideoHD · Сериалы онлайн ✦</div>
+    <h1>Гарри Поттер и философский камень (2026) — смотреть онлайн</h1>
+    <div class="badges">
+      <span class="badge rate">★ 9.0</span>
+      <span class="badge">2026</span>
+      <span class="badge">63 мин</span>
+      <span class="badge">Сериал</span>
+      <span class="badge">Премьера: 25.12.2026</span>
+    </div>
+  </header>
+
+  <!-- ===== О сериале ===== -->
+  <section class="card" aria-label="Информация о сериале">
+    <div class="card-title">ℹ️ О сериале</div>
+    <table class="info-table">
+      <tr><td>Жанр</td><td>фэнтези, приключения</td></tr>
+      <tr><td>Страна</td><td>США, Великобритания</td></tr>
+      <tr><td>Режиссёр</td><td>Марк Майлод</td></tr>
+      <tr><td>Актёры</td><td>Доминик Маклафлин, Аластер Стаут, Арабелла Стэнтон, Джон Литгоу, Билли Бэррэтт</td></tr>
+    </table>
+    <p class="desc">
+      В Гарри Поттере нет ничего особенного — по крайней мере, так говорит его тётя Петунья.
+      Но когда приходит таинственное письмо о зачислении в школу чародейства и волшебства Хогвартс,
+      открываются двери в мир магии, дружбы и приключений. Однако заколдованные стены Хогвартса
+      таят в себе мрачные секреты. Гарри предстоит набраться храбрости, чтобы противостоять самому
+      опасному тёмному волшебнику.
+    </p>
+  </section>
+
+  <!-- ==============================================
+       БЛОК 1 · ВИДЕОПЛЕЕР (самостоятельная карточка)
+       ============================================== -->
+  <section class="player-card" aria-label="Видеоплеер — 1 серия">
+    <div class="player-head">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="p-title">▶ Серия 1 · Гарри Поттер и философский камень</span>
+      <span class="p-meta">HD · <b>63 мин</b> · 12+</span>
+    </div>
+
+    <div class="player-stage" id="playerStage">
+      <!-- ===== КОД ВИДЕОПЛЕЕРА — НЕ ИЗМЕНЯТЬ =====
+           Вставьте сюда ваш текущий код плеера из index.html БЕЗ изменений.
+           Рамка, чёрный фон и размеры уже заданы классом .player-stage —
+           оборачивать код в дополнительные div не нужно. -->
+      <!-- ========================================= -->
+    </div>
+
+    <div class="player-foot">
+      <span>Идёт 1-я серия из 8</span>
+      <span>Премьера 25.12.2026</span>
+      <span>Озвучка: многоголосая</span>
+    </div>
+  </section>
+
+  <!-- ==============================================
+       БЛОК 2 · СТАТИСТИКА (отдельная карточка)
+       ============================================== -->
+  <section class="stats-card" aria-label="Просмотры и рейтинг">
+    <div class="stats">
+      <div class="stat">
+        <span class="ico">👁️</span>
+        <div>
+          <div class="lbl">Просмотров</div>
+          <div class="val">72731</div>
+        </div>
+      </div>
+      <div class="stat">
+        <span class="ico">⭐</span>
+        <div>
+          <div class="lbl">Рейтинг Кинопоиска</div>
+          <div class="val">8.7 <small>/ 10</small></div>
+          <div class="stars">★★★★☆</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================================
+       БЛОК 3 · КНОПКА (отдельный блок, не внутри плеера)
+       ============================================== -->
+  <section class="cta-card" aria-label="Смотреть все серии">
+    <div class="cta-note">🔓 Серии открываются по порядку — начните с первой</div>
+    <a class="btn-all" href="https://videohd0a.shop/serial/view/166202-garri_potter_serial.html&ref=9274&follow=last" target="_blank" rel="noopener">
+      📺 Смотреть все серии <span class="arr">→</span>
+    </a>
+    <div class="cta-sub">Все сезоны · HD-качество · без регистрации · на любом устройстве</div>
+  </section>
+
+  <!-- ===== Комментарии ===== -->
+  <section class="card" aria-label="Комментарии зрителей">
+    <h2>💬 Комментарии зрителей</h2>
+
+    <div class="comment"><div class="avatar">🎬</div><div><div class="c-head"><span class="nick">magic_hogwarts</span>2026-12-25 09:14</div><div class="c-text">Только что посмотрел первые серии в рождественское утро. Новый Хогвартс ощущается живым — атмосфера работает на сто процентов ❤️</div></div></div>
+
+    <div class="comment"><div class="avatar">🎥</div><div><div class="c-head"><span class="nick">potter_fan21</span>2026-12-25 12:40</div><div class="c-text">Доминик Маклафлин — удивительный Гарри. Первая серия создает какое-то особенное чувство сказки ✨</div></div></div>
+
+    <div class="comment"><div class="avatar">🍿</div><div><div class="c-head"><span class="nick">hogwarts_77</span>2026-12-25 18:05</div><div class="c-text">Очень уютное начало 🙂 Особенно нравятся сцены распределения и знакомство с героями.</div></div></div>
+
+    <div class="comment"><div class="avatar">⭐</div><div><div class="c-head"><span class="nick">wizard_world</span>2026-12-26 08:33</div><div class="c-text">Картинка, музыка и декорации на высшем уровне. Сериал выглядит даже круче фильмов 🔥</div></div></div>
+
+    <div class="comment"><div class="avatar">🎭</div><div><div class="c-head"><span class="nick">harry_magic88</span>2026-12-26 13:57</div><div class="c-text">Для меня это одна из лучших семейных премьер года. Настоящая магия без лишней серьезности 🌟</div></div></div>
+
+    <div class="comment"><div class="avatar">🌟</div><div><div class="c-head"><span class="nick">gryffindor_x</span>2026-12-26 20:11</div><div class="c-text">Очень ностальгический просмотр 😅 С новым составом ощущается как оригинальная трилогия, но свежее.</div></div></div>
+
+    <div class="comment"><div class="avatar">👤</div><div><div class="c-head"><span class="nick">magic_train</span>2026-12-27 09:48</div><div class="c-text">Сцена с Хогвартс-экспрессом до сих пор вызывает мурашки. Отличное начало большой истории 🚂</div></div></div>
+
+    <div class="comment"><div class="avatar">🎞️</div><div><div class="c-head"><span class="nick">owl_post</span>2026-12-27 15:22</div><div class="c-text">Сюжет довольно простой, но именно в этом и есть его прелесть. Смотришь и просто отдыхаешь 👍</div></div></div>
+
+    <div class="comment"><div class="avatar">🏆</div><div><div class="c-head"><span class="nick">quidditch_fan</span>2026-12-27 21:03</div><div class="c-text">Ждём квиддич в следующих сериях 🔥 А троица Гарри, Рона и Гермионы сразу запоминается.</div></div></div>
+
+    <div class="comment"><div class="avatar">📽️</div><div><div class="c-head"><span class="nick">wizard_night</span>2026-12-28 10:17</div><div class="c-text">Некоторые спецэффекты ещё дорабатывают, но атмосфера все компенсирует 🙂</div></div></div>
+
+    <div class="comment"><div class="avatar">🎬</div><div><div class="c-head"><span class="nick">potter_world</span>2026-12-28 16:44</div><div class="c-text">Пересматриваю первые серии уже не первый раз и каждый раз получаю удовольствие. Ждём новые выпуски ❤️</div></div></div>
+
+    <div class="comment"><div class="avatar">🎥</div><div><div class="c-head"><span class="nick">magic_stone</span>2026-12-28 22:31</div><div class="c-text">Первые серии кажутся немного детскими, но именно за это их и люблю 🍿</div></div></div>
+
+    <div class="comment"><div class="avatar">🍿</div><div><div class="c-head"><span class="nick">film_haven</span>2026-12-29 08:56</div><div class="c-text">Нашёл только здесь в хорошем качестве, спасибо админам 🙏 Плеер работает стабильно, пересмотрел с удовольствием.</div></div></div>
+
+    <div class="comment"><div class="avatar">⭐</div><div><div class="c-head"><span class="nick">hogwarts_screen</span>2026-12-29 14:12</div><div class="c-text">Картинка четкая, без лагов 👍 Музыка и декорации создают невероятно уютную атмосферу.</div></div></div>
+
+    <div class="comment"><div class="avatar">🎭</div><div><div class="c-head"><span class="nick">chosen_wizard</span>2026-12-29 19:38</div><div class="c-text">Сериал, с которого началось целое новое поколение магии. Хогвартс, приключения и ощущение настоящего чуда — идеальное сочетание ✨</div></div></div>
+  </section>
+
+  <!-- ===== SEO-текст ===== -->
+  <section class="card seo-text">
+    <h3>Гарри Поттер и философский камень (2026) — новый сериал</h3>
+    <p>Премьера первой и второй серий состоялась 25 декабря 2026 года. Сериал снят режиссёром Марком Майлодом, в главных ролях — Доминик Маклафлин, Аластер Стаут и Арабелла Стэнтон. Смотрите «Гарри Поттер и философский камень» (2026) онлайн на нашем сайте в хорошем качестве, бесплатно и без регистрации.</p>
+    <p><b>Популярные запросы:</b> Гарри Поттер 2026 смотреть онлайн · новый сериал о Гарри Поттере · первая серия 25 декабря 2026 · Хогвартс 2026 · фэнтези приключения сериал США Великобритания.</p>
+  </section>
+
+  <footer>© 2026 VideoHD — сериалы онлайн. Все права принадлежат их владельцам.</footer>
+</div>
+
+</body>
+</html>
